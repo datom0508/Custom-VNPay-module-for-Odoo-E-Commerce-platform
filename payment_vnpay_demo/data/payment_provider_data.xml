@@ -1,0 +1,18 @@
+<odoo noupdate="0">
+    <record id="payment_provider_vnpay" model="payment.provider">
+        <field name="name">VNPay</field>
+        <field name="code">vnpay</field>
+        <field name="state">test</field> 
+        <field name="redirect_form_view_id" ref="payment_vnpay_demo.custom_gateway_redirect_form"/>
+        <field name="allow_tokenization">False</field>
+        <field name="allow_express_checkout">False</field>
+        
+        <field name="payment_method_ids" eval="[Command.set([
+                         ref('payment_vnpay_demo.payment_method_vnpay'),
+                     ])]"/>
+    </record>
+</odoo>
+
+<!-- định nghĩa 1 payment provider khi install module vnpay -->
+<!-- liên kết vnpay provider với vnpay payment method -->
+<!-- gắn form giao diện (định nghĩa ở views) vào luồng thanh toán -->

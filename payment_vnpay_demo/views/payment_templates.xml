@@ -1,0 +1,14 @@
+<odoo>
+    <template id="custom_gateway_redirect_form">
+        <form t-att-action="api_url" method="GET">
+            <t t-foreach="vnp_params" t-as="param">
+                <input type="hidden" t-att-name="param" t-att-value="vnp_params[param]"/>
+            </t>
+        </form>
+    </template>
+</odoo>
+
+<!-- tạo 1 đoạn html, không hiển thị cho người dùng -->
+<!-- form html này nhận payload vnp_params từ payment_transaction.py -->
+<!-- dùng vòng lặp t-foreach để biến từ tham số trong payload đó thành các thể <input type="hidden",
+    sau đó tự động POST để điều hướng sang trang vnpay -->

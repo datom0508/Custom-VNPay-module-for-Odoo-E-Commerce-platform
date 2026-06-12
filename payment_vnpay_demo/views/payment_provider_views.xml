@@ -1,0 +1,20 @@
+<odoo>
+    <record id="payment_provider_form_custom" model="ir.ui.view">
+        <field name="name">payment.provider.form.vnpay</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='provider_credentials']" position="inside">
+                <group invisible="code != 'vnpay'">
+                    <field name="vnpay_tmn_code" required="code == 'vnpay'"/>
+                    <field name="vnpay_hash_secret" required="code == 'vnpay'" password="True"/>
+                    <field name="vnpay_payment_url" required="code == 'vnpay'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+<!-- hiển thị thông tin chi tiết của vnpay provider ở backend -->
+<!-- kế thừa UI  từ payment_provider_form -->
+<!-- chèn thêm các trường nhập liệu cho các thông số mà vnpay cấp -->

@@ -1,0 +1,9 @@
+<odoo noupdate="0">
+    <record id="payment_method_vnpay" model="payment.method">
+        <field name="name">Thanh toán qua VNPay</field>
+        <field name="code">vnpay</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
+
+<!-- định nghĩa 1 payment method cho provider vnpay sử dụng, đồng thời hiển thị trên FE lúc khách hàng lựa chọn phương thức thanh toán -->
